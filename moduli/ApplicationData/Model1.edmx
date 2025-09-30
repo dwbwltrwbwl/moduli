@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище moduliModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="partners">
+          <Key>
+            <PropertyRef Name="id_partner" />
+          </Key>
+          <Property Name="id_partner" Type="int" Nullable="false" />
+          <Property Name="id_type_partner" Type="int" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" />
+          <Property Name="director" Type="nvarchar" MaxLength="100" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="address" Type="nvarchar" MaxLength="255" />
+          <Property Name="inn" Type="nvarchar" MaxLength="50" />
+          <Property Name="reiting" Type="int" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="50" />
+          <Property Name="id_role" Type="int" />
+        </EntityType>
+        <EntityType Name="partners_products">
+          <Key>
+            <PropertyRef Name="id_partner_product" />
+          </Key>
+          <Property Name="id_partner_product" Type="int" Nullable="false" />
+          <Property Name="id_product" Type="int" />
+          <Property Name="id_partner" Type="int" />
+          <Property Name="quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id_product" />
+          </Key>
+          <Property Name="id_product" Type="int" Nullable="false" />
+          <Property Name="id_type_product" Type="int" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" />
+          <Property Name="articul" Type="nvarchar" MaxLength="50" />
+          <Property Name="min_cost_for_partner" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="int" Nullable="false" />
+          <Property Name="role_name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="type_materials">
+          <Key>
+            <PropertyRef Name="id_type_material" />
+          </Key>
+          <Property Name="id_type_material" Type="int" Nullable="false" />
+          <Property Name="type_material" Type="nvarchar" MaxLength="50" />
+          <Property Name="percent_brak" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="type_partners">
+          <Key>
+            <PropertyRef Name="id_type_partner" />
+          </Key>
+          <Property Name="id_type_partner" Type="int" Nullable="false" />
+          <Property Name="type_partner" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="type_products">
+          <Key>
+            <PropertyRef Name="id_type_product" />
+          </Key>
+          <Property Name="id_type_product" Type="int" Nullable="false" />
+          <Property Name="type_product" Type="nvarchar" MaxLength="50" />
+          <Property Name="koeff" Type="float" />
+        </EntityType>
+        <Association Name="FK_partners_products_partners">
+          <End Role="partners" Type="Self.partners" Multiplicity="0..1" />
+          <End Role="partners_products" Type="Self.partners_products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partners">
+              <PropertyRef Name="id_partner" />
+            </Principal>
+            <Dependent Role="partners_products">
+              <PropertyRef Name="id_partner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_products_products">
+          <End Role="products" Type="Self.products" Multiplicity="0..1" />
+          <End Role="partners_products" Type="Self.partners_products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id_product" />
+            </Principal>
+            <Dependent Role="partners_products">
+              <PropertyRef Name="id_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_type_partners">
+          <End Role="type_partners" Type="Self.type_partners" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_partners">
+              <PropertyRef Name="id_type_partner" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="id_type_partner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_type_products">
+          <End Role="type_products" Type="Self.type_products" Multiplicity="0..1" />
+          <End Role="products" Type="Self.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_products">
+              <PropertyRef Name="id_type_product" />
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="id_type_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище moduliModelContainer">
+          <EntitySet Name="partners" EntityType="Self.partners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="partners_products" EntityType="Self.partners_products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="products" EntityType="Self.products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type_materials" EntityType="Self.type_materials" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type_partners" EntityType="Self.type_partners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type_products" EntityType="Self.type_products" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_partners_products_partners" Association="Self.FK_partners_products_partners">
+            <End Role="partners" EntitySet="partners" />
+            <End Role="partners_products" EntitySet="partners_products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_products_products" Association="Self.FK_partners_products_products">
+            <End Role="products" EntitySet="products" />
+            <End Role="partners_products" EntitySet="partners_products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_type_partners" Association="Self.FK_partners_type_partners">
+            <End Role="type_partners" EntitySet="type_partners" />
+            <End Role="partners" EntitySet="partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_type_products" Association="Self.FK_products_type_products">
+            <End Role="type_products" EntitySet="type_products" />
+            <End Role="products" EntitySet="products" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="moduliModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="partners">
+          <Key>
+            <PropertyRef Name="id_partner" />
+          </Key>
+          <Property Name="id_partner" Type="Int32" Nullable="false" />
+          <Property Name="id_type_partner" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="director" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="inn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="reiting" Type="Int32" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="id_role" Type="Int32" />
+          <NavigationProperty Name="partners_products" Relationship="Self.FK_partners_products_partners" FromRole="partners" ToRole="partners_products" />
+          <NavigationProperty Name="type_partners" Relationship="Self.FK_partners_type_partners" FromRole="partners" ToRole="type_partners" />
+        </EntityType>
+        <EntityType Name="partners_products">
+          <Key>
+            <PropertyRef Name="id_partner_product" />
+          </Key>
+          <Property Name="id_partner_product" Type="Int32" Nullable="false" />
+          <Property Name="id_product" Type="Int32" />
+          <Property Name="id_partner" Type="Int32" />
+          <Property Name="quantity" Type="Int32" />
+          <NavigationProperty Name="partners" Relationship="Self.FK_partners_products_partners" FromRole="partners_products" ToRole="partners" />
+          <NavigationProperty Name="products" Relationship="Self.FK_partners_products_products" FromRole="partners_products" ToRole="products" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="id_product" />
+          </Key>
+          <Property Name="id_product" Type="Int32" Nullable="false" />
+          <Property Name="id_type_product" Type="Int32" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="articul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="min_cost_for_partner" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="partners_products" Relationship="Self.FK_partners_products_products" FromRole="products" ToRole="partners_products" />
+          <NavigationProperty Name="type_products" Relationship="Self.FK_products_type_products" FromRole="products" ToRole="type_products" />
+        </EntityType>
+        <EntityType Name="roles">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="Int32" Nullable="false" />
+          <Property Name="role_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="type_materials">
+          <Key>
+            <PropertyRef Name="id_type_material" />
+          </Key>
+          <Property Name="id_type_material" Type="Int32" Nullable="false" />
+          <Property Name="type_material" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="percent_brak" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="type_partners">
+          <Key>
+            <PropertyRef Name="id_type_partner" />
+          </Key>
+          <Property Name="id_type_partner" Type="Int32" Nullable="false" />
+          <Property Name="type_partner" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="partners" Relationship="Self.FK_partners_type_partners" FromRole="type_partners" ToRole="partners" />
+        </EntityType>
+        <EntityType Name="type_products">
+          <Key>
+            <PropertyRef Name="id_type_product" />
+          </Key>
+          <Property Name="id_type_product" Type="Int32" Nullable="false" />
+          <Property Name="type_product" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="koeff" Type="Double" />
+          <NavigationProperty Name="products" Relationship="Self.FK_products_type_products" FromRole="type_products" ToRole="products" />
+        </EntityType>
+        <Association Name="FK_partners_products_partners">
+          <End Role="partners" Type="Self.partners" Multiplicity="0..1" />
+          <End Role="partners_products" Type="Self.partners_products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="partners">
+              <PropertyRef Name="id_partner" />
+            </Principal>
+            <Dependent Role="partners_products">
+              <PropertyRef Name="id_partner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_type_partners">
+          <End Role="type_partners" Type="Self.type_partners" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_partners">
+              <PropertyRef Name="id_type_partner" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="id_type_partner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_products_products">
+          <End Role="products" Type="Self.products" Multiplicity="0..1" />
+          <End Role="partners_products" Type="Self.partners_products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="id_product" />
+            </Principal>
+            <Dependent Role="partners_products">
+              <PropertyRef Name="id_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_products_type_products">
+          <End Role="type_products" Type="Self.type_products" Multiplicity="0..1" />
+          <End Role="products" Type="Self.products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_products">
+              <PropertyRef Name="id_type_product" />
+            </Principal>
+            <Dependent Role="products">
+              <PropertyRef Name="id_type_product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="moduliEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="partners" EntityType="Self.partners" />
+          <EntitySet Name="partners_products" EntityType="Self.partners_products" />
+          <EntitySet Name="products" EntityType="Self.products" />
+          <EntitySet Name="roles" EntityType="Self.roles" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="type_materials" EntityType="Self.type_materials" />
+          <EntitySet Name="type_partners" EntityType="Self.type_partners" />
+          <EntitySet Name="type_products" EntityType="Self.type_products" />
+          <AssociationSet Name="FK_partners_products_partners" Association="Self.FK_partners_products_partners">
+            <End Role="partners" EntitySet="partners" />
+            <End Role="partners_products" EntitySet="partners_products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_type_partners" Association="Self.FK_partners_type_partners">
+            <End Role="type_partners" EntitySet="type_partners" />
+            <End Role="partners" EntitySet="partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_products_products" Association="Self.FK_partners_products_products">
+            <End Role="products" EntitySet="products" />
+            <End Role="partners_products" EntitySet="partners_products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_products_type_products" Association="Self.FK_products_type_products">
+            <End Role="type_products" EntitySet="type_products" />
+            <End Role="products" EntitySet="products" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище moduliModelContainer" CdmEntityContainer="moduliEntities">
+          <EntitySetMapping Name="partners">
+            <EntityTypeMapping TypeName="moduliModel.partners">
+              <MappingFragment StoreEntitySet="partners">
+                <ScalarProperty Name="id_partner" ColumnName="id_partner" />
+                <ScalarProperty Name="id_type_partner" ColumnName="id_type_partner" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="director" ColumnName="director" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="reiting" ColumnName="reiting" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="partners_products">
+            <EntityTypeMapping TypeName="moduliModel.partners_products">
+              <MappingFragment StoreEntitySet="partners_products">
+                <ScalarProperty Name="id_partner_product" ColumnName="id_partner_product" />
+                <ScalarProperty Name="id_product" ColumnName="id_product" />
+                <ScalarProperty Name="id_partner" ColumnName="id_partner" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products">
+            <EntityTypeMapping TypeName="moduliModel.products">
+              <MappingFragment StoreEntitySet="products">
+                <ScalarProperty Name="id_product" ColumnName="id_product" />
+                <ScalarProperty Name="id_type_product" ColumnName="id_type_product" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="articul" ColumnName="articul" />
+                <ScalarProperty Name="min_cost_for_partner" ColumnName="min_cost_for_partner" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roles">
+            <EntityTypeMapping TypeName="moduliModel.roles">
+              <MappingFragment StoreEntitySet="roles">
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="moduliModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type_materials">
+            <EntityTypeMapping TypeName="moduliModel.type_materials">
+              <MappingFragment StoreEntitySet="type_materials">
+                <ScalarProperty Name="id_type_material" ColumnName="id_type_material" />
+                <ScalarProperty Name="type_material" ColumnName="type_material" />
+                <ScalarProperty Name="percent_brak" ColumnName="percent_brak" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type_partners">
+            <EntityTypeMapping TypeName="moduliModel.type_partners">
+              <MappingFragment StoreEntitySet="type_partners">
+                <ScalarProperty Name="id_type_partner" ColumnName="id_type_partner" />
+                <ScalarProperty Name="type_partner" ColumnName="type_partner" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type_products">
+            <EntityTypeMapping TypeName="moduliModel.type_products">
+              <MappingFragment StoreEntitySet="type_products">
+                <ScalarProperty Name="id_type_product" ColumnName="id_type_product" />
+                <ScalarProperty Name="type_product" ColumnName="type_product" />
+                <ScalarProperty Name="koeff" ColumnName="koeff" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
