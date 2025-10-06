@@ -11,7 +11,9 @@ namespace moduli.ApplicationData
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.Data.Entity;
+    using System.Linq;
+
     public partial class partners
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -19,7 +21,7 @@ namespace moduli.ApplicationData
         {
             this.partners_products = new HashSet<partners_products>();
         }
-    
+
         public int id_partner { get; set; }
         public Nullable<int> id_type_partner { get; set; }
         public string name { get; set; }
@@ -31,9 +33,20 @@ namespace moduli.ApplicationData
         public int reiting { get; set; }
         public string password { get; set; }
         public Nullable<int> id_role { get; set; }
-    
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<partners_products> partners_products { get; set; }
+        public virtual roles roles { get; set; }
         public virtual type_partners type_partners { get; set; }
+        public decimal requestCost
+        {
+            get
+            {
+                decimal? total = AppConnect.model01.partners_products
+                    .Where(x => x.id_partner == id_partner)
+                    .Sum(x => (x.quantity * x.products.min_cost_for_partner));
+                return Math.Round(total ?? 0, 2);
+            }
+        }
     }
 }

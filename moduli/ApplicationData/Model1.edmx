@@ -104,6 +104,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_partners_roles">
+          <End Role="roles" Type="Self.roles" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_partners_type_partners">
           <End Role="type_partners" Type="Self.type_partners" Multiplicity="0..1" />
           <End Role="partners" Type="Self.partners" Multiplicity="*" />
@@ -145,6 +157,10 @@
             <End Role="products" EntitySet="products" />
             <End Role="partners_products" EntitySet="partners_products" />
           </AssociationSet>
+          <AssociationSet Name="FK_partners_roles" Association="Self.FK_partners_roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="partners" EntitySet="partners" />
+          </AssociationSet>
           <AssociationSet Name="FK_partners_type_partners" Association="Self.FK_partners_type_partners">
             <End Role="type_partners" EntitySet="type_partners" />
             <End Role="partners" EntitySet="partners" />
@@ -175,6 +191,7 @@
           <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="id_role" Type="Int32" />
           <NavigationProperty Name="partners_products" Relationship="Self.FK_partners_products_partners" FromRole="partners" ToRole="partners_products" />
+          <NavigationProperty Name="roles" Relationship="Self.FK_partners_roles" FromRole="partners" ToRole="roles" />
           <NavigationProperty Name="type_partners" Relationship="Self.FK_partners_type_partners" FromRole="partners" ToRole="type_partners" />
         </EntityType>
         <EntityType Name="partners_products">
@@ -206,6 +223,7 @@
           </Key>
           <Property Name="id_role" Type="Int32" Nullable="false" />
           <Property Name="role_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="partners" Relationship="Self.FK_partners_roles" FromRole="roles" ToRole="partners" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -251,6 +269,18 @@
             </Principal>
             <Dependent Role="partners_products">
               <PropertyRef Name="id_partner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_partners_roles">
+          <End Role="roles" Type="Self.roles" Multiplicity="0..1" />
+          <End Role="partners" Type="Self.partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="partners">
+              <PropertyRef Name="id_role" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -302,6 +332,10 @@
           <AssociationSet Name="FK_partners_products_partners" Association="Self.FK_partners_products_partners">
             <End Role="partners" EntitySet="partners" />
             <End Role="partners_products" EntitySet="partners_products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_partners_roles" Association="Self.FK_partners_roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="partners" EntitySet="partners" />
           </AssociationSet>
           <AssociationSet Name="FK_partners_type_partners" Association="Self.FK_partners_type_partners">
             <End Role="type_partners" EntitySet="type_partners" />

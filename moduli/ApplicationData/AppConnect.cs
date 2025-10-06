@@ -8,6 +8,7 @@ namespace moduli.ApplicationData
 {
     internal class AppConnect
     {
+        public static int PartnerID;
         public static moduliEntities model01;
     }
 }

@@ -14,7 +14,16 @@ namespace moduli.ApplicationData
     
     public partial class roles
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public roles()
+        {
+            this.partners = new HashSet<partners>();
+        }
+    
         public int id_role { get; set; }
         public string role_name { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<partners> partners { get; set; }
     }
 }

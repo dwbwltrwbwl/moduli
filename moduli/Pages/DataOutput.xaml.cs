@@ -43,30 +43,30 @@ namespace moduli.Pages
             {
                 return;
             }
-            //try
-            //{
-            //    var selectedProduct = (products)listProducts.SelectedItem;
-            //    int productId = selectedProduct.id_product;
-            //    var productToDelete = AppConnect.model01.products.FirstOrDefault(p => p.id_product == productId);
-            //    if (productToDelete != null)
-            //    {
-            //        var relatedSales = AppConnect.model01.partners_products.Where(s => s.id_product == productId).ToList();
-            //        if (relatedSales.Any())
-            //        {
-            //            AppConnect.model01.partners_products.RemoveRange(relatedSales);
-            //        }
-            //        AppConnect.model01.products.Remove(productToDelete);
-            //        AppConnect.model01.SaveChanges();
-            //        allProducts.Remove(selectedProduct);
-            //        listProducts.ItemsSource = null;
-            //        listProducts.ItemsSource = allProducts;
-            //        MessageBox.Show("Продукт успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("Ошибка: " + ex.Message.ToString() + "Подробности: " + ex.InnerException?.Message, "Ошибка базы данных", MessageBoxButton.OK, MessageBoxImage.Warning);
-            //}
+            try
+            {
+                var selectedPartner = (partners)listPartners.SelectedItem;
+                int partnerId = selectedPartner.id_partner;
+                var partnerToDelete = AppConnect.model01.partners.FirstOrDefault(p => p.id_partner == partnerId);
+                if (partnerToDelete != null)
+                {
+                    var relatedSales = AppConnect.model01.partners_products.Where(s => s.id_partner == partnerId).ToList();
+                    if (relatedSales.Any())
+                    {
+                        AppConnect.model01.partners_products.RemoveRange(relatedSales);
+                    }
+                    AppConnect.model01.partners.Remove(partnerToDelete);
+                    AppConnect.model01.SaveChanges();
+                    allPartners.Remove(selectedPartner);
+                    listPartners.ItemsSource = null;
+                    listPartners.ItemsSource = allPartners;
+                    MessageBox.Show("Партнер успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message.ToString() + "Подробности: " + ex.InnerException?.Message, "Ошибка базы данных", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)

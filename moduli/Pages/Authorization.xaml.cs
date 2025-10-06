@@ -41,14 +41,17 @@ namespace moduli.Pages
                     {
                         case 1:
                             MessageBox.Show("Здравствуйте, Админ " + userObj.director + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            AppConnect.PartnerID = userObj.id_partner;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                         case 2:
                             MessageBox.Show("Здравствуйте, Пользователь " + userObj.director + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            AppConnect.PartnerID = userObj.id_partner;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                         case 3:
                             MessageBox.Show("Здравствуйте, Менеджер " + userObj.director + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            AppConnect.PartnerID = userObj.id_partner;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                     }
